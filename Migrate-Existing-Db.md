@@ -1,7 +1,4 @@
-# How to migrate an existing database.
 
-## Summary
-This documents how to migrate an existing Postgres database to SodaVault.
 
 ## Prepare the Postgres base-tables.
 
