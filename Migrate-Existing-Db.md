@@ -1,9 +1,9 @@
 # How to migrate an existing database.
 
 ## Summary
-This documents how to migrate an existing Postgres data to SodaVault.
+This documents how to migrate an existing Postgres database to SodaVault.
 
-## Preparation of the Postgres data.
+## Prepare the Postgres base-tables.
 
 1. Ensure the Postgres database has the uuid-ossp mudule. Use this sql statement:
 ```txt
@@ -73,6 +73,8 @@ SELECT
      LEFT JOIN blogapp_recipe recipe ON t.recipe_id = recipe.id;
 ```
 5. Double-check the views and make sure they are returning the correct value for 'id', 'parent_id', 'type', 'attributes', 'created_at' and 'document'.
+
+## Upsert Postgres base tables to SodaVault.
 
 6. After double-checking all of the views, you will need to upsert the data to SodaVault. We will worry about the edge data in the next step. For now let's upsert the data from the base table views.
 
