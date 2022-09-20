@@ -1,6 +1,6 @@
 Note: This guide shows how to migrate an existing Posgres database, however, a similar process can be used to migrate data from any existing database.
 
-## Prepare the Postgres base-tables.
+## Prepare the base-tables (w/o images or files).
 
 1. Ensure the Postgres database has the uuid-ossp mudule. Use this sql statement:
 ```Python
@@ -78,7 +78,11 @@ SELECT
 ```
 5. Now is a good time to double-check the views and make sure they are returning the correct value for 'id', 'parent_id', 'type', 'attributes', 'created_at' and 'document'.
 
-## Prepare the Postgres join-tables.
+## Prepare the base-tables (w/ images).
+
+## Prepare the base-tables (w/ files).
+
+## Prepare the join-tables.
 
 6. Similarly to the base-tables, now create views for each join table. This data will be upserted to the graph edges. The views should return the following columns: from_id::UUID, to_id::UUID, attributes::JSONB. And that's it. Since the base tables already have static UUID columns we just need to create the joins in the new views. As a naming convention we use v_<view> to denote the base-table views and vj_<view> to denote the join tables. This is helpful in keeping things organized when we finally upsert the data. The node ids have to be uploaded prior to the join table ids. In the background referential integrity is performed to see if existing ids exist before creating joins.
 
